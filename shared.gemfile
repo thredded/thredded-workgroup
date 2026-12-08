@@ -1,7 +1,14 @@
 # frozen_string_literal: true
 
 gem "rake"
-gem "thredded", github: "thredded/thredded", branch: "main"
+# We develop against thredded main, and CI tests against both main (to find out early when a change there breaks us)
+# and the latest release (which is what the gemspec promises to work with): THREDDED=release selects the latter.
+# NB: switching changes the lockfile, so run `bundle install` after changing it.
+if ENV["THREDDED"] == "release"
+  gem "thredded", ">= 2.0"
+else
+  gem "thredded", github: "thredded/thredded", branch: "main"
+end
 
 unless ENV["CI"]
   group :development do

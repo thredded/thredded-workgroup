@@ -38,6 +38,8 @@ jobs:
       matrix:
         rails_version: ["8.0", "8.1"]
         db: [postgresql, sqlite3]
+        # release: the latest released thredded gem; main: thredded's main branch (see shared.gemfile)
+        thredded: [release, main]
         include:
           # One ruby per rails, so that each ruby and each rails runs at least once against every db.
           # Each rails_version may appear only once here: a second entry would replace the first, not add jobs.
@@ -50,6 +52,7 @@ jobs:
     env:
       RAILS_ENV: test
       BUNDLE_GEMFILE: "${{ github.workspace }}/spec/gemfiles/rails_${{ matrix.rails_version }}.gemfile"
+      THREDDED: ${{ matrix.thredded }}
       DB: ${{ matrix.db }}
       DB_HOST: 127.0.0.1
       DB_POOL: 5
@@ -76,7 +79,7 @@ jobs:
       if: failure()
       uses: actions/upload-artifact@v4
       with:
-        name: capybara-rails${{ matrix.rails_version }}-ruby${{ matrix.ruby }}-${{ matrix.db }}
+        name: capybara-rails${{ matrix.rails_version }}-ruby${{ matrix.ruby }}-${{ matrix.db }}-thredded-${{ matrix.thredded }}
         path: spec/dummy/tmp/capybara/
         retention-days: 7
         if-no-files-found: ignore
