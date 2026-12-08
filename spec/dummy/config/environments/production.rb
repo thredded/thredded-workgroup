@@ -25,7 +25,7 @@ Dummy::Application.configure do
       }
     end
   else
-    config.public_file_server.enabled = false
+    config.public_file_server.enabled = true
   end
 
   # Compress JavaScripts and CSS
@@ -89,17 +89,5 @@ Dummy::Application.configure do
     policy.object_src :none
     policy.script_src :self, :https
     policy.style_src :self, :https, :unsafe_inline
-  end
-  config.content_security_policy_nonce_generator = lambda { |request|
-    if request.env["HTTP_TURBOLINKS_REFERRER"].present?
-      # Turbolinks nonce CSP support.
-      # See https://github.com/turbolinks/turbolinks/issues/430
-      request.env["HTTP_X_TURBOLINKS_NONCE"]
-    else
-      SecureRandom.base64(16)
-    end
-  }
-  if config.respond_to?(:content_security_policy_nonce_directives=)
-    config.content_security_policy_nonce_directives = %w[script-src]
   end
 end

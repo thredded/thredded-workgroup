@@ -57,5 +57,5 @@ Gem::Specification.new do |s|
   s.add_development_dependency "jquery-rails"
 
   # dummy app frontend
-  s.add_development_dependency "turbolinks"
+  s.add_development_dependency "turbo-rails"
 end

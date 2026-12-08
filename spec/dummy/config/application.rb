@@ -9,7 +9,7 @@ require "sprockets/railtie"
 require "http_accept_language"
 require "rails-i18n"
 require "kaminari-i18n"
-require "turbolinks"
+require "turbo-rails"
 require "rails_email_preview"
 require "roadie-rails"
 require "twemoji"
@@ -33,8 +33,6 @@ if ENV["HEROKU"]
 end
 
 require "web-console" if Rails.env.development?
-
-require "webpacker" if ENV["THREDDED_TESTAPP_SPROCKETS_JS"] != "1"
 
 module Dummy
   class Application < Rails::Application
@@ -80,6 +78,8 @@ module Dummy
     # like if you have constraints or database-specific column types
     # config.active_record.schema_format = :sql
 
+    config.active_record.sqlite3.represent_boolean_as_integer = true if Rails::VERSION::MAJOR < 6
+
     # Enable the asset pipeline
     config.assets.enabled = true
 
@@ -88,8 +88,9 @@ module Dummy
 
     config.load_defaults("#{Rails::VERSION::MAJOR}.#{Rails::VERSION::MINOR}") if config.respond_to?(:load_defaults)
 
+    # IMPORTANT: Mandatory for Thredded::Workgroup dummy (always uses sprockets for javascript, for simplicity)
     def self.thredded_testapp_webpack?
-      ENV["THREDDED_TESTAPP_SPROCKETS_JS"] != "1"
+      false
     end
   end
 end

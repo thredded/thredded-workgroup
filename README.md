@@ -32,7 +32,7 @@ gem 'thredded-workgroup'
 ### Jquery 
 
 Since thredded v0.13.0, thredded doesn't need jquery, but thredded-workgroup (still) does.
-So you need to include jquery and its ujs file, for example in your Gemfile: 
+So you need to include jquery (but not its ujs file), for example in your Gemfile: 
 
 ```ruby
 gem "jquery-rails"
@@ -71,8 +71,7 @@ Include thredded JavaScripts in your `application.js`:
 
 ```js
 //= require thredded
-//= require jquery3  
-//= require jquery_ujs  
+//= require jquery3
 //= require thredded-workgroup
 ```
 
