@@ -91,8 +91,11 @@ grep view_hooks -R --include '*.html.erb' "$(bundle show thredded-workgroup)"
 
 ## Main vs Released versions
 
-NB: the main branch of thredded-workgroup needs thredded 2.0 (and so rails 8.0+ and ruby 3.4+). Until thredded 2.0
-is released that means using the main branch of thredded too. So your Gemfile needs to say:
+thredded-workgroup needs thredded 2.0+ (and so rails 8.0+ and ruby 3.4+).
+
+NB: the main branch of thredded-workgroup is developed and tested against the main branch of thredded, so if you are
+using the main branch rather than a released version, you may well need to use the main branch of thredded too.
+So your Gemfile may need to say:
 
 ```ruby
  gem 'thredded', github: 'thredded/thredded', branch: 'main'
