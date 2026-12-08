@@ -1,14 +1,23 @@
 inherit_from: .rubocop_todo.yml
 
-require:
+plugins:
+  - rubocop-capybara
+  - rubocop-factory_bot
   - rubocop-performance
   - rubocop-rails
   - rubocop-rspec
+  - rubocop-rspec_rails
 
 AllCops:
-  TargetRubyVersion: 2.6
+  TargetRubyVersion: 3.4
+  TargetRailsVersion: 8.0
   Exclude:
+  - 'spec/dummy/bin/*'
   - 'spec/dummy/db/**/*'
+  - 'spec/dummy/node_modules/**/*'
+  - 'spec/dummy/tmp/**/*'
+  - 'node_modules/**/*'
+  - 'tmp/**/*'
   - 'vendor/**/*'
   DisplayCopNames: true
   NewCops: enable
@@ -32,7 +41,7 @@ Metrics/ClassLength:
 
 Metrics/BlockLength:
   CountComments: false  # count full line comments?
-  IgnoredMethods:
+  AllowedMethods:
     - 'context'
     - 'configure'
     - 'describe'
@@ -59,7 +68,7 @@ Metrics/ModuleLength:
 Metrics/PerceivedComplexity:
   Enabled: false
 
-Naming/PredicateName:
+Naming/PredicatePrefix:
   Exclude:
   - spec/**/*.rb
 

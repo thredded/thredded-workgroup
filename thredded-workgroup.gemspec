@@ -39,10 +39,13 @@ Gem::Specification.new do |s|
   s.add_development_dependency "faker", ">= 1.6.2"
   s.add_development_dependency "launchy"
   s.add_development_dependency "rspec-rails", ">= 3.5.0"
-  s.add_development_dependency "rubocop", "= 1.25.1"
-  s.add_development_dependency "rubocop-rails", "= 2.13.2"
-  s.add_development_dependency "rubocop-rspec", "= 2.8.0"
-  s.add_development_dependency "rubocop-performance", "= 1.13.2"
+  s.add_development_dependency "rubocop", "= 1.93.0"
+  s.add_development_dependency "rubocop-capybara", "= 3.1.0"
+  s.add_development_dependency "rubocop-factory_bot", "= 2.28.0"
+  s.add_development_dependency "rubocop-performance", "= 1.27.0"
+  s.add_development_dependency "rubocop-rails", "= 2.38.0"
+  s.add_development_dependency "rubocop-rspec", "= 3.11.0"
+  s.add_development_dependency "rubocop-rspec_rails", "= 2.33.0"
   s.add_development_dependency "bundle-audit"
 
   # dummy app dependencies
