@@ -16,7 +16,9 @@ browser_path = ENV["CHROMIUM_BIN"] || [
 ].find { |path| File.executable?(path) }
 
 # https://evilmartians.com/chronicles/system-of-a-test-setting-up-end-to-end-rails-testing
-Capybara.register_driver(:cuprite) do |app|
+# NB: not called :cuprite, because rails' `driven_by(:cuprite)` registers its own driver under that name (with
+# default options -- so no "no-sandbox", which chrome needs on CI), replacing one registered here.
+Capybara.register_driver(:workgroup_cuprite) do |app|
   browser_options = {}
   browser_options["no-sandbox"] = nil if ENV["CI"]
 
@@ -37,7 +39,7 @@ Capybara.register_driver(:cuprite) do |app|
   Capybara::Cuprite::Driver.new(app, **options)
 end
 
-Capybara.javascript_driver = ENV["CAPYBARA_JS_DRIVER"]&.to_sym || :cuprite
+Capybara.javascript_driver = ENV["CAPYBARA_JS_DRIVER"]&.to_sym || :workgroup_cuprite
 
 RSpec.configure do |config|
   config.prepend_before(:each, type: :system) do |example|
