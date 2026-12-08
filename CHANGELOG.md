@@ -3,6 +3,7 @@
 This version supports:
 
 * rails 8.0+ (dropped support for rails < 8.0)
+* ruby 3.4+ (dropped support for ruby < 3.4)
 
 Other changes:
 

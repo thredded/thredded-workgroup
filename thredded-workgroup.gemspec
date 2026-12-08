@@ -21,6 +21,8 @@ Gem::Specification.new do |s|
   s.executables   = s.files.grep(%r{^exe/}) { |f| File.basename(f) }
   s.require_paths = ["lib"]
 
+  s.required_ruby_version = ">= 3.4"
+
   # needs thredded, you can specify a specific fork or version (in **your** gemfile) if you need to!
   s.add_dependency "thredded", ">= 1.1.0"
 
