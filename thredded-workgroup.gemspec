@@ -23,8 +23,10 @@ Gem::Specification.new do |s|
 
   s.required_ruby_version = ">= 3.4"
 
-  # needs thredded, you can specify a specific fork or version (in **your** gemfile) if you need to!
-  s.add_dependency "thredded", ">= 1.1.0"
+  # needs thredded 2.0, which isn't released yet: until it is, you need to use thredded's main branch (in **your**
+  # gemfile -- see the README), which still calls itself 1.2.1
+  # TODO: change this to ">= 2.0" when thredded 2.0 is released
+  s.add_dependency "thredded", ">= 1.2.1"
 
   # bundler added dependencies
   s.add_development_dependency "bundler"

@@ -2,6 +2,7 @@
 
 This version supports:
 
+* thredded v2.0+ (until that is released: thredded's main branch)
 * rails 8.0+ (dropped support for rails < 8.0)
 * ruby 3.4+ (dropped support for ruby < 3.4)
 
