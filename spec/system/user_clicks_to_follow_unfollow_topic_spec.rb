@@ -7,7 +7,7 @@ RSpec.describe "Clicking to follow / unfollow topics" do
   let(:user) { create(:user) }
   around js: true do |example|
     example.run
-    if ENV["TRAVIS"] && Rails.configuration.database_configuration["test"]["adapter"].starts_with?("sqlite")
+    if ENV["CI"] && Rails.configuration.database_configuration["test"]["adapter"].starts_with?("sqlite")
       sleep(0.2)
     end
     # because otherwise it sporadically seems to overrun and you get locked sqlite or can't start a transaction within

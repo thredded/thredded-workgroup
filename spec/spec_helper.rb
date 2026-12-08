@@ -15,7 +15,7 @@ puts "    db_is_memory: #{db_is_memory}"
 puts "-" * 40
 
 # Re-create the test database and run the migrations
-system({ "DB" => db }, "script/create-db-users") unless ENV["TRAVIS"]
+system({ "DB" => db }, "script/create-db-users") unless ENV["CI"]
 
 def drop_recreate_db
   ActiveRecord::Tasks::DatabaseTasks.drop_current

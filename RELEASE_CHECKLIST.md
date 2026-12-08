@@ -9,7 +9,7 @@ Release checklist:
 - [ ] Update gem version in `version.rb` and `README.md`.
 - [ ] Update `CHANGELOG.md`. Ensure that the following link points to the future git tag for this version:
   * [ ] The "See the full list of changes here" link.
-- [ ] Wait for the Travis build to come back green.
+- [ ] Wait for the GitHub Actions build to come back green.
 - [ ] Tag the release and push it to rubygems:
 
   ```bash

@@ -3,7 +3,7 @@
 gem "rake"
 gem "thredded", github: "thredded/thredded", branch: "main"
 
-unless ENV["TRAVIS"]
+unless ENV["CI"]
   group :development do
     gem "guard"
     gem "guard-rails"

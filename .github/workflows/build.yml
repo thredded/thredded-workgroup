@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgresql:
+        image: postgres:18
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        env:
+          POSTGRES_DB: thredded_gem_test
+          POSTGRES_USER: thredded
+          POSTGRES_PASSWORD: thredded
+
+    strategy:
+      fail-fast: false
+      matrix:
+        rails_version: ["8.0", "8.1"]
+        db: [postgresql, sqlite3]
+        include:
+          # One ruby per rails, so that each ruby and each rails runs at least once against every db.
+          # Each rails_version may appear only once here: a second entry would replace the first, not add jobs.
+          # Versions are quoted so that they match the strings above (and YAML would read 4.0 as the number 4).
+          - rails_version: "8.0"
+            ruby: "3.4"
+          - rails_version: "8.1"
+            ruby: "4.0"
+
+    env:
+      RAILS_ENV: test
+      BUNDLE_GEMFILE: "${{ github.workspace }}/spec/gemfiles/rails_${{ matrix.rails_version }}.gemfile"
+      DB: ${{ matrix.db }}
+      DB_HOST: 127.0.0.1
+      DB_POOL: 5
+      DB_USERNAME: thredded
+      DB_PASSWORD: thredded
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: ${{ matrix.ruby }}
+        bundler-cache: true # install gems and cache
+
+    - name: Set up Chrome
+      uses: browser-actions/setup-chrome@v2
+
+    - name: Run tests
+      run: bundle exec rspec --force-color --format d
+
+    - name: Upload capybara screenshots as artifacts after failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: capybara-rails${{ matrix.rails_version }}-ruby${{ matrix.ruby }}-${{ matrix.db }}
+        path: spec/dummy/tmp/capybara/
+        retention-days: 7
+        if-no-files-found: ignore
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      BUNDLE_GEMFILE: "${{ github.workspace }}/spec/gemfiles/rails_8.1.gemfile"
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: "3.4"
+        bundler-cache: true
+
+    - name: Rubocop
+      run: bundle exec rubocop
+
+    - name: Bundle audit
+      run: bundle exec bundle-audit check --update -v --gemfile-lock "${BUNDLE_GEMFILE}.lock"
