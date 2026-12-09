@@ -84,7 +84,7 @@ jobs:
         retention-days: 7
         if-no-files-found: ignore
 
-  audit:
+  lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -104,6 +104,32 @@ jobs:
     - name: Rubocop
       run: bundle exec rubocop
 
+  # Each gemfile / thredded source resolves to its own set of gems, so each of them is audited.
+  audit:
+    name: audit (rails ${{ matrix.rails_version }}, thredded ${{ matrix.thredded }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        rails_version: ["8.0", "8.1"]
+        thredded: [release, main]
+
+    env:
+      # relative, as bundle-audit's --gemfile-lock is relative to the working directory (an absolute path isn't found)
+      BUNDLE_GEMFILE: spec/gemfiles/rails_${{ matrix.rails_version }}.gemfile
+      THREDDED: ${{ matrix.thredded }}
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: "3.4"
+        bundler-cache: true
+
     - name: Bundle audit
-      # --gemfile-lock is relative to the working directory (an absolute path isn't found)
       run: bundle exec bundle-audit check --update -v --gemfile-lock "${BUNDLE_GEMFILE}.lock"
