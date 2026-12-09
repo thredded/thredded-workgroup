@@ -1,32 +1,43 @@
 #!/usr/bin/env bash
 
 set -e
-# quick relatively hacky script that assumes you've just done a bundle update thredded using a github (e.g branch, tag) rather
-# than a normal gem version reference for thredded (so you have access to spec/ directory)
-# and updates the relevant parts of this plugin that need it from the thredded gem
-# not 100% sure what the less hacky version might be
+# quick relatively hacky script that assumes you've just done a bundle update thredded using a github (e.g branch, tag)
+# rather than a normal gem version reference for thredded (so you have access to spec/ directory)
+# and updates the relevant parts of this plugin that need it from the thredded gem.
 #
-# at very least should make this a more structured file
-# and then also add a notice to the top of the copied files that they have been copied from thredded
+# It only changes the working copy (nothing is staged). The copied files lose our customisations (which are marked
+# with "IMPORTANT: Mandatory for Thredded::Workgroup dummy" or "REQUIRED CHANGES"): the script ends by listing the
+# files which had some, so that you can put them back (`git diff` shows what went).
 
-# store thredded-workgroup config, emoji
-rm -fR tmp/upgradecache
-mkdir -p tmp/upgradecache
-cp ./spec/dummy/config/initializers/thredded_workgroup.rb ./tmp/upgradecache
-mv ./spec/dummy/public/emoji ./tmp/upgradecache/
+cd "$(dirname "$0")/.."
 
-# update spec/dummy from thredded
-rm -fR ./spec/dummy/
-cp -pR $(bundle show thredded)/spec/dummy ./spec/dummy
+thredded="$(bundle show thredded)"
+if [ ! -d "$thredded/spec/dummy" ]; then
+  echo "$thredded has no spec/dummy: thredded needs to come from github (not THREDDED=release)"
+  exit 1
+fi
+
+customised_files="$(git grep -l -e 'Mandatory for Thredded::Workgroup' -e 'REQUIRED CHANGES' HEAD -- spec | sed 's/^HEAD://')"
+
+# update spec/dummy from thredded: files which thredded's dummy doesn't have are deleted, other than the excluded ones
+# (that is our own initializer, and files that are git-ignored)
+rsync -a --delete \
+  --exclude=/config/initializers/thredded_workgroup.rb \
+  --exclude='/db/*.sqlite3' \
+  --exclude=/db/schema.rb \
+  --exclude=/log/ \
+  --exclude=/tmp/ \
+  --exclude=/node_modules/ \
+  --exclude=/.sass-cache/ \
+  --exclude=/public/assets/ \
+  --exclude=/public/packs/ \
+  --exclude=/public/packs-test/ \
+  --exclude=/public/uploads/ \
+  "$thredded/spec/dummy/" ./spec/dummy/
 
 # update some standard helpful files
-cp $(bundle show thredded)/spec/support/system/fake_content.rb spec/support/system/fake_content.rb
-cp $(bundle show thredded)/spec/lib/thredded/all_view_hooks_spec.rb spec/lib/thredded/all_view_hooks_spec.rb
-
-# restore thredded-workgroup config, emoji
-mv ./tmp/upgradecache/thredded_workgroup.rb ./spec/dummy/config/initializers/
-mkdir -p ./spec/dummy/public/emoji
-cp -R ./tmp/upgradecache/emoji/* ./spec/dummy/public/emoji
+cp "$thredded/spec/support/system/fake_content.rb" spec/support/system/fake_content.rb
+cp "$thredded/spec/lib/thredded/all_view_hooks_spec.rb" spec/lib/thredded/all_view_hooks_spec.rb
 
 # drop the twemoji filter from the dummy: its base class is not in every thredded version we run against
 # (and nothing here needs emoji to be rendered as images). NB the gemspec has no twemoji dependency.
@@ -34,19 +45,20 @@ rm -f ./spec/dummy/lib/html_pipeline_twemoji.rb ./spec/dummy/app/assets/styleshe
 perl -ni -e 'print unless /twemoji/i' ./spec/dummy/config/initializers/thredded.rb ./spec/dummy/config/application.rb
 perl -ni -e 'print unless /^\@import "emoji";/' ./spec/dummy/app/assets/stylesheets/_dummy_app.scss
 perl -0pi -e 's{\n\s*<p>\s*This demo app uses emoji images.*?</p>\n}{\n}s' ./spec/dummy/app/views/home/show.html.erb
-if grep -rIil twemoji ./spec/dummy --exclude-dir=node_modules --exclude-dir=tmp --exclude-dir=public; then
+if grep -rIil twemoji ./spec/dummy --exclude-dir=node_modules --exclude-dir=tmp --exclude-dir=public --exclude-dir=log
+then
   echo "^^^ still mention twemoji: update the twemoji section of $0"
   exit 1
 fi
 
 # update factories from thredded
-cp $(bundle show thredded)/spec/factories.rb ./spec/factories/thredded.rb
-rubocop -o /dev/null -a ./spec
+cp "$thredded/spec/factories.rb" ./spec/factories/thredded.rb
 
-git add ./spec/factories/thredded.rb
-git add ./spec/dummy
-echo have a look at some of these...
-git reset spec/dummy/config/application.rb spec/dummy/config/routes.rb spec/dummy/app/assets/stylesheets/_dummy_app.scss spec/dummy/app/assets/javascripts/application.js
+bundle exec rubocop -o /dev/null -a ./spec || echo "rubocop: some offenses could not be autocorrected"
 
-echo remember to drop and recreate db
-echo rake db:drop db:create db:migrate db:seed
+echo
+echo "these had customisations, which need putting back (see git diff):"
+echo "$customised_files"
+echo
+echo "if thredded's migrations changed, remember to drop and recreate the db:"
+echo "rake db:drop db:create db:migrate db:seed"
