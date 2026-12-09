@@ -1,5 +1,6 @@
 # Unreleased
 
+# v0.5.0
 This version supports:
 
 * thredded v2.0+
@@ -48,4 +49,3 @@ This version supports:
  
  * thredded v0.16.0+
  * rails 4.2 - 5.2
-

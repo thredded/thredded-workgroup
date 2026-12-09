@@ -6,13 +6,11 @@ Pre-requisites for the releaser:
 
 Release checklist:
 
-- [ ] Update gem version in `version.rb` and `README.md`.
-- [ ] Update `CHANGELOG.md`. Ensure that the following link points to the future git tag for this version:
-  * [ ] The "See the full list of changes here" link.
+- [ ] Update gem version in `version.rb`.
+- [ ] Update `CHANGELOG.md`.
 - [ ] Wait for the GitHub Actions build to come back green.
 - [ ] Tag the release and push it to rubygems:
 
   ```bash
   rake release
   ```
-- [ ] Copy the release notes from the changelog to [GitHub Releases](https://github.com/thredded/thredded/releases).
