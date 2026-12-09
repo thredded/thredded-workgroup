@@ -28,6 +28,17 @@ mv ./tmp/upgradecache/thredded_workgroup.rb ./spec/dummy/config/initializers/
 mkdir -p ./spec/dummy/public/emoji
 cp -R ./tmp/upgradecache/emoji/* ./spec/dummy/public/emoji
 
+# drop the twemoji filter from the dummy: its base class is not in every thredded version we run against
+# (and nothing here needs emoji to be rendered as images). NB the gemspec has no twemoji dependency.
+rm -f ./spec/dummy/lib/html_pipeline_twemoji.rb ./spec/dummy/app/assets/stylesheets/_emoji.scss
+perl -ni -e 'print unless /twemoji/i' ./spec/dummy/config/initializers/thredded.rb ./spec/dummy/config/application.rb
+perl -ni -e 'print unless /^\@import "emoji";/' ./spec/dummy/app/assets/stylesheets/_dummy_app.scss
+perl -0pi -e 's{\n\s*<p>\s*This demo app uses emoji images.*?</p>\n}{\n}s' ./spec/dummy/app/views/home/show.html.erb
+if grep -rIil twemoji ./spec/dummy --exclude-dir=node_modules --exclude-dir=tmp --exclude-dir=public; then
+  echo "^^^ still mention twemoji: update the twemoji section of $0"
+  exit 1
+fi
+
 # update factories from thredded
 cp $(bundle show thredded)/spec/factories.rb ./spec/factories/thredded.rb
 rubocop -o /dev/null -a ./spec
