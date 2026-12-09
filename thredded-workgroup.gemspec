@@ -21,8 +21,10 @@ Gem::Specification.new do |s|
   s.executables   = s.files.grep(%r{^exe/}) { |f| File.basename(f) }
   s.require_paths = ["lib"]
 
+  s.required_ruby_version = ">= 3.4"
+
   # needs thredded, you can specify a specific fork or version (in **your** gemfile) if you need to!
-  s.add_dependency "thredded", ">= 1.1.0"
+  s.add_dependency "thredded", ">= 2.0"
 
   # bundler added dependencies
   s.add_development_dependency "bundler"
@@ -35,10 +37,13 @@ Gem::Specification.new do |s|
   s.add_development_dependency "faker", ">= 1.6.2"
   s.add_development_dependency "launchy"
   s.add_development_dependency "rspec-rails", ">= 3.5.0"
-  s.add_development_dependency "rubocop", "= 1.25.1"
-  s.add_development_dependency "rubocop-rails", "= 2.13.2"
-  s.add_development_dependency "rubocop-rspec", "= 2.8.0"
-  s.add_development_dependency "rubocop-performance", "= 1.13.2"
+  s.add_development_dependency "rubocop", "= 1.93.0"
+  s.add_development_dependency "rubocop-capybara", "= 3.1.0"
+  s.add_development_dependency "rubocop-factory_bot", "= 2.28.0"
+  s.add_development_dependency "rubocop-performance", "= 1.27.0"
+  s.add_development_dependency "rubocop-rails", "= 2.38.0"
+  s.add_development_dependency "rubocop-rspec", "= 3.11.0"
+  s.add_development_dependency "rubocop-rspec_rails", "= 2.33.0"
   s.add_development_dependency "bundle-audit"
 
   # dummy app dependencies
@@ -52,10 +57,9 @@ Gem::Specification.new do |s|
   s.add_development_dependency "rails_email_preview", ">= 2.0.1"
   s.add_development_dependency "roadie-rails"
   s.add_development_dependency "i18n-tasks"
-  s.add_development_dependency "twemoji"
   s.add_development_dependency "web-console"
   s.add_development_dependency "jquery-rails"
 
   # dummy app frontend
-  s.add_development_dependency "turbolinks"
+  s.add_development_dependency "turbo-rails"
 end

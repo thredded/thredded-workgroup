@@ -15,11 +15,12 @@ class SessionsController < ApplicationController
     redirect_location = clear_stored_location_fullpath! || request.referer
     redirect_location = thredded.root_path if [root_path, root_url, new_user_session_url].include?(redirect_location)
     redirect_to redirect_location,
-                notice: "Signed in as #{user.name}, #{user.admin? ? 'an admin' : ' a user'}."
+                notice: "Signed in as #{user.name}, #{(user.admin? ? 'an admin' : ' a user')}."
   end
 
   def destroy
     session[:user_id] = nil
-    redirect_to thredded.root_path, notice: "Signed out."
+    # 303, so that the browser follows the redirect with a GET (not with another DELETE)
+    redirect_to thredded.root_path, notice: "Signed out.", status: :see_other
   end
 end

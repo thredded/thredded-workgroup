@@ -15,10 +15,6 @@ rescue LoadError
   RDoc::Task = Rake::RDocTask
 end
 
-
-require "webdrivers"
-load "webdrivers/Rakefile"
-
 RDoc::Task.new(:rdoc) do |rdoc|
   rdoc.rdoc_dir = "rdoc"
   rdoc.title    = "Thredded Workgroup"
@@ -50,7 +46,7 @@ module TestTasks
   def run(env, cmd)
     require "pty"
     require "English"
-    Bundler.with_clean_env do
+    Bundler.with_unbundled_env do
       $stderr.puts to_bash_cmd_with_env(cmd, env)
       PTY.spawn(env, cmd) do |r, _w, pid|
         begin

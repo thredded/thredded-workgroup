@@ -22,7 +22,7 @@
     var path = "" + rootPath + messageboardId + "/" + topicId + "/" + (following ? 'unfollow.json' : 'follow.json');
     // console.log("about to ajax: " + path);
     $.ajax({
-      url: path, type: "POST", success: function (data) {
+      url: path, type: "POST", headers: window.ThreddedWorkgroup.csrfHeaders(), success: function (data) {
         updateFollowStatus($topic, data["follow"])
       }
     });
@@ -108,7 +108,7 @@
       path = $topic.find('a.thredded--topic--read-state-toggle.thredded--topic--mark-as-read').data("postPath");
     }
     $.ajax({
-      url: path, type: "POST", success: function (data) {
+      url: path, type: "POST", headers: window.ThreddedWorkgroup.csrfHeaders(), success: function (data) {
         updateReadStatus($topic, data["read"]);
       }
     });

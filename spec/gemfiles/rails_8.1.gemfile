@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+gemspec path: "../../"
+eval_gemfile File.expand_path("../../shared.gemfile", __dir__)
+
+gem "rails", "~> 8.1.0"
+gem "rails-i18n", "~> 8.1.0"
+
+# https://github.com/rails/rails/blob/8-1-stable/activerecord/lib/active_record/connection_adapters/sqlite3_adapter.rb#L14
+gem "sqlite3", ">= 2.1"
+
+# https://github.com/rails/rails/blob/8-1-stable/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb#L3
+gem "pg", "~> 1.1"
+
+# https://github.com/rails/rails/blob/8-1-stable/activerecord/lib/active_record/connection_adapters/mysql2_adapter.rb#L6
+gem "mysql2", "~> 0.5"

@@ -15,7 +15,7 @@ puts "    db_is_memory: #{db_is_memory}"
 puts "-" * 40
 
 # Re-create the test database and run the migrations
-system({ "DB" => db }, "script/create-db-users") unless ENV["TRAVIS"]
+system({ "DB" => db }, "script/create-db-users") unless ENV["CI"]
 
 def drop_recreate_db
   ActiveRecord::Tasks::DatabaseTasks.drop_current
@@ -39,7 +39,6 @@ end
 
 require "rspec/rails"
 require "capybara/rspec"
-require "webdrivers"
 require "pundit/rspec"
 require "factory_bot_rails"
 require "fileutils"
@@ -58,7 +57,7 @@ Dir[Rails.root.join("../../spec/support/**/*.rb")].each { |f| require f }
 
 FileUtils.mkdir("log") unless File.directory?("log")
 
-ActiveRecord::SchemaMigration.logger = ActiveRecord::Base.logger = Logger.new(File.open("log/test.#{db}.log", "w"))
+ActiveRecord::Base.logger = Logger.new(File.open("log/test.#{db}.log", "w"))
 
 Capybara.asset_host = "http://localhost:3012" unless ENV["CI"]
 

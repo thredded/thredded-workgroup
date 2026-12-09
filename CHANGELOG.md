@@ -1,3 +1,16 @@
+# Unreleased
+
+This version supports:
+
+* thredded v2.0+
+* rails 8.0+ (dropped support for rails < 8.0)
+* ruby 3.4+ (dropped support for ruby < 3.4)
+
+Other changes:
+
+* `jquery_ujs` / `rails-ujs` is no longer needed: thredded-workgroup's ajax requests now send the CSRF token themselves
+  (jquery itself is still needed)
+
 # v0.4.1
 
 * Fix for a bug with pagination

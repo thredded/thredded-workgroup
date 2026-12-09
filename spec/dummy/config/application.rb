@@ -9,11 +9,10 @@ require "sprockets/railtie"
 require "http_accept_language"
 require "rails-i18n"
 require "kaminari-i18n"
-require "turbolinks"
+require "turbo-rails"
 require "rails_email_preview"
 require "roadie-rails"
-require "twemoji"
-require "twemoji/svg"
+# IMPORTANT: Mandatory for Thredded::Workgroup dummy (no twemoji, for simplicity)
 require "thredded"
 # IMPORTANT: Mandatory for Thredded::Workgroup dummy (doesn't have plugins for simplicity)
 # require "thredded/markdown_coderay"
@@ -33,8 +32,6 @@ if ENV["HEROKU"]
 end
 
 require "web-console" if Rails.env.development?
-
-require "webpacker" if ENV["THREDDED_TESTAPP_SPROCKETS_JS"] != "1"
 
 module Dummy
   class Application < Rails::Application
@@ -88,8 +85,9 @@ module Dummy
 
     config.load_defaults("#{Rails::VERSION::MAJOR}.#{Rails::VERSION::MINOR}") if config.respond_to?(:load_defaults)
 
+    # IMPORTANT: Mandatory for Thredded::Workgroup dummy (always uses sprockets for javascript, for simplicity)
     def self.thredded_testapp_webpack?
-      ENV["THREDDED_TESTAPP_SPROCKETS_JS"] != "1"
+      false
     end
   end
 end

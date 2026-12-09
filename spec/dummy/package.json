@@ -2,12 +2,10 @@
   "name": "dummy",
   "private": true,
   "dependencies": {
-    "@rails/actioncable": "^6.0.0-alpha",
-    "@rails/activestorage": "^6.0.0-alpha",
-    "@rails/ujs": "^6.0.0-alpha",
-    "@rails/webpacker": "^4.0.7",
+    "@hotwired/turbo-rails": "^8.0.20",
+    "@rails/webpacker": "^5.4.4",
     "rails-erb-loader": "^5.5.2",
-    "turbolinks": "^5.2.0",
+    "sass": "^1.79.4",
     "webpack": "^4.0.0"
   },
   "version": "0.1.0",

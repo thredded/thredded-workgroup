@@ -10,7 +10,7 @@
     var $followerSelector = $this.closest('.thredded--follower');
     var path = $this.data('kickPath');
     $.ajax({
-      url: path, type: "POST", success: function (data) {
+      url: path, type: "POST", headers: window.ThreddedWorkgroup.csrfHeaders(), success: function (data) {
         removeFollower($followerSelector);
       }
     });
