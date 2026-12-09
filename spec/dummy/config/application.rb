@@ -12,8 +12,7 @@ require "kaminari-i18n"
 require "turbo-rails"
 require "rails_email_preview"
 require "roadie-rails"
-require "twemoji"
-require "twemoji/svg"
+# IMPORTANT: Mandatory for Thredded::Workgroup dummy (no twemoji, for simplicity)
 require "thredded"
 # IMPORTANT: Mandatory for Thredded::Workgroup dummy (doesn't have plugins for simplicity)
 # require "thredded/markdown_coderay"
