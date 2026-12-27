@@ -1,5 +1,10 @@
 # Unreleased
 
+# v0.5.1
+
+fixed an erroneous reference to :root action (broke specs if 
+config.action_controller.raise_on_missing_callback_actions = true in test)
+
 # v0.5.0
 This version supports:
 
