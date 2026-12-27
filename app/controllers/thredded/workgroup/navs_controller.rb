@@ -3,7 +3,7 @@
 module Thredded
   module Workgroup
     class NavsController < Thredded::Workgroup::ApplicationController
-      before_action :thredded_require_login!, except: :root
+      before_action :thredded_require_login!
 
       def unread
         @topics = gather_topics(Thredded::Topic.unread_followed_by(thredded_current_user))

@@ -24,4 +24,6 @@ Dummy::Application.configure do
   config.action_mailer.perform_deliveries = true
   config.active_support.deprecation = :stderr
   config.action_controller.action_on_unpermitted_parameters = :raise
+  # Raise error when a before_action's only/except options reference missing actions.
+  config.action_controller.raise_on_missing_callback_actions = true
 end
